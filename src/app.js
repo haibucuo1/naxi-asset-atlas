@@ -426,8 +426,9 @@ function simpleView(){
  cityView=null;$('lightMode').disabled=true;stopOrbit();$('orbitView').disabled=true;$('sceneStatus').hidden=false;
  $('sceneStatus').textContent='当前设备使用简化建筑视图';setTimeout(()=>{$('sceneStatus').hidden=true},3500);
 }
-THREE.DefaultLoadingManager.onLoad=()=>{if(cityView){$('sceneStatus').hidden=true;invalidate()}};
-try{cityView=createCityView($('world'),readData('cityData'),cityGroundUrl)}catch(error){console.error('三维场景初始化失败',error)}
+try{
+ cityView=createCityView($('world'),readData('cityData'),cityGroundUrl,()=>{if(cityView)$('sceneStatus').hidden=true});
+}catch(error){console.error('三维场景初始化失败',error)}
 if(!cityView)simpleView();
 $('world').addEventListener('webglcontextlost',()=>{simpleView();resetHome()});
 markPreset(cityView?'street':'area');
