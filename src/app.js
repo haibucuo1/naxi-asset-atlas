@@ -1,5 +1,8 @@
 const $ = id => document.getElementById(id);
 const glyphs = {
+ chat:'M4 4h16v12H9l-5 4z M8 8h8 M8 12h5',compass:'M12 2a10 10 0 1 0 .01 0 M16 8l-2.5 5.5L8 16l2.5-5.5z',
+ bell:'M5 16h14l-2-3V9a5 5 0 0 0-10 0v4z M10 19a2 2 0 0 0 4 0 M12 2v2',
+ sparkle:'m12 2 2.1 7.9L22 12l-7.9 2.1L12 22l-2.1-7.9L2 12l7.9-2.1z',send:'M12 19V5 M5 12l7-7 7 7',
  camera:'m2 8 13-4 5 6-13 4z M8 15v3H4 M2 16v5 M16 12l3 3 3-1-2-4',
  panorama:'M2 9q10-7 20 0v7q-10 7-20 0z M2 9q10 7 20 0 M9 9l3-2 3 2',
  play:'m8 5 11 7-11 7z',

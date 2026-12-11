@@ -3,7 +3,7 @@ const records = [
  {year:2019,team:'集团行政服务部',structure:'钢筋混凝土框架 · 玻璃幕墙',zones:[[1,890,'接待与展示'],[8,5216,'综合办公'],[3,1714,'会议与培训']],
   metric:'办公用电量',unit:'万 kWh',series:[4.36,4.88,5.12,4.61,4.20,3.94],operator:'集团行政服务部',terms:[['使用方式','集团自用'],['开放时段','工作日 08:30–18:00'],['计量范围','整栋公共及办公用电']],checks:[['11.27','公共区照明','已完成','12 层公共走廊照度抽测合格。'],['11.19','入口门禁','已复核','更换大厅读卡器，复测通行正常。'],['11.06','屋面排水','已完成','完成屋面排水口清理及排水测试。']],next:'12 月 08 日',nextTask:'空调机组季度保养'},
  {year:2016,team:'商业资产运营部',structure:'框架结构 · 玻璃与石材立面',zones:[[1,720,'沿街商铺'],[3,2088,'商业经营'],[2,1224,'配套服务']],
-  metric:'租金到账',unit:'万元',series:[8.40,8.40,8.40,8.64,8.64,8.64],operator:'云溪商业运营有限公司（示例）',terms:[['计租面积','3,600 ㎡'],['合同租期','2025.07—2028.06'],['计收方式','按月收取']],checks:[['11.26','营业区消防通道','已完成','各层疏散通道畅通。'],['11.16','公共照明','已复核','一处疏散指示灯更换后复核正常。'],['11.04','外立面巡查','已完成','完成沿街立面与雨棚目视检查。']],next:'12 月 09 日',nextTask:'商铺用电检查'},
+  metric:'租金到账',unit:'万元',series:[8.40,8.40,8.40,8.64,8.64,8.64],operator:'云溪商业运营有限公司（示例）',terms:[['计租面积','3,100 ㎡'],['合同租期','2025.07—2028.06'],['计收方式','按月收取']],checks:[['11.26','营业区消防通道','已完成','各层疏散通道畅通。'],['11.16','公共照明','已复核','一处疏散指示灯更换后复核正常。'],['11.04','外立面巡查','已完成','完成沿街立面与雨棚目视检查。']],next:'12 月 09 日',nextTask:'商铺用电检查'},
  {year:2020,team:'住房资产运营部',structure:'剪力墙结构 · 外挑阳台',zones:[[1,862,'社区配套'],[8,6408,'居住单元']],
   metric:'租金到账',unit:'万元',series:[10.8,11.2,11.2,11.5,11.5,11.8],operator:'永宁住房运营有限公司（示例）',terms:[['计租面积','6,408 ㎡'],['合同租期','2025.01—2027.12'],['计收方式','按月收取']],checks:[['11.28','电梯机房','已完成','完成机房通风与应急通话检查。'],['11.15','给排水','已复核','生活泵房阀门渗漏处理后复查正常。'],['11.03','入户门厅','已完成','完成各单元门禁系统巡查。']],next:'12 月 10 日',nextTask:'电梯维保复核'},
  {year:2018,team:'招商服务部',structure:'框架结构 · 组合幕墙',zones:[[1,820,'公共服务'],[4,2460,'可招商办公']],
@@ -62,7 +62,7 @@ function showRecordBody(a){
   const high=Math.max(...r.series),val=r.series[recordMonth],delta=recordMonth?val-r.series[recordMonth-1]:null;
   const change=delta===null?'':(delta===0?'与上月持平':(delta>0?'较上月增加 ':'较上月减少 ')+(Number.isInteger(delta)?Math.abs(delta):Math.abs(delta).toFixed(2))+' '+r.unit);
   container.innerHTML='<section class="history"><div class="record-section-title"><h3>'+r.metric+'</h3><span>2026 年 6–11 月</span></div><div class="history-value"><small>'+reportMonths[recordMonth]+'</small><b>'+val.toLocaleString('zh-CN',{maximumFractionDigits:2})+'</b><em>'+r.unit+'</em><span>'+change+'</span></div><div class="barplot" role="group" aria-label="选择月份">'+r.series.map((v,i)=>'<button aria-pressed="'+(i===recordMonth)+'" aria-label="'+reportMonths[i]+r.metric+' '+v+r.unit+'" data-month="'+i+'"><i style="height:'+Math.round(v/high*48)+'px"></i><small>'+reportMonths[i]+'</small></button>').join('')+'</div></section>'+
-   rows([[a.status==='leased'?'承租方':'责任单位',r.operator],...r.terms,...(r.terms.some(([label])=>label===a.usage[0])?[]:[a.usage])]);
+   rows([[a.status==='leased'?'承租方':'责任单位',r.operator],...r.terms,...(r.terms.some(([label])=>label===a.usage[0])?[]:[a.usage])])+renderLeasingUnits(a);
   container.querySelectorAll('[data-month]').forEach(el=>el.onclick=()=>{recordMonth=Number(el.dataset.month);showRecordBody(a);container.querySelector('[data-month="'+recordMonth+'"]').focus({preventScroll:true})});
  }else{
   const open=r.checks.filter(c=>c[2]==='跟进中').length;

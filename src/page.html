@@ -28,13 +28,14 @@ dialog{color:var(--ink);padding:0;background:#fafbf6;border:1px solid #afbbac;bo
 @media(max-width:760px){.base-switch{font-size:10px;gap:3px;padding:0 5px;height:32px}.basethumb{width:15px;height:17px}.view-controls .mapbutton{width:30px;height:32px}.seg button{padding:5px 7px}}
 __CITY_STYLE__
 __MEDIA_STYLE__
+__INSIGHT_STYLE__
 </style>
 </head>
 <body>
 <header class="topbar">
  <div class="brand"><svg class="brandmark" viewBox="0 0 40 44" fill="none" aria-hidden="true"><path d="m3 30 17 9 17-9M3 24l17 9 17-9" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m3 18 17 9 17-9-17-9z" stroke="currentColor" stroke-width="1.6"/><path d="m12 17 7 3.7V6.4L12 3zm8.5 4.4 6.6-3.5V8l-6.6 3.5z" fill="currentColor"/></svg><div><b>纳溪资产智图</b><small>NAXI ASSET ATLAS</small></div></div>
- <nav class="topnav" aria-label="主导航"><button class="navbtn active" id="mapnav"><i data-i="layers"></i>资产一张图</button><button class="navbtn" id="ledgernav"><i data-i="table"></i>资产台账</button></nav>
- <div class="topright"><span class="demo-tag"><i></i>演示模式</span><button id="fullscreen" class="header-action" title="切换全屏" aria-label="切换全屏"><i data-i="full"></i><span>全屏演示</span></button></div>
+ <nav class="topnav" aria-label="主导航"><button class="navbtn active" id="mapnav"><i data-i="layers"></i>资产一张图</button><button class="navbtn" id="ledgernav"><i data-i="table"></i>资产台账</button><button class="navbtn" data-insight="chat"><i data-i="chat"></i>领导问答选资产</button><button class="navbtn" data-insight="use"><i data-i="compass"></i>闲置资产用途建议</button></nav>
+ <div class="topright"><button class="alert-entry" data-insight="events" aria-label="视频安全告警"><i data-i="bell"></i><span>视频安全告警</span><b id="pendingAlerts"></b></button><span class="demo-tag"><i></i>演示模式</span><button id="fullscreen" class="header-action" title="切换全屏" aria-label="切换全屏"><i data-i="full"></i><span>全屏演示</span></button></div>
 </header>
 <main class="workspace">
  <aside class="sidebar" id="sidebar" aria-label="资产概览与目录">
@@ -59,6 +60,11 @@ __MEDIA_STYLE__
   <footer class="statusline"><span class="scale"><i id="scalebar" class="scalebar"></i><span id="scaleval"></span></span><span class="coord" id="coordinates"></span><span class="gesture">滚轮缩放 · 拖动平移 · 点击资产查看档案</span><button class="sourcebtn" id="sourcebtn"><i data-i="info"></i> 地图说明</button></footer>
  </section>
 </main>
+<dialog id="insight" aria-labelledby="insightTitle">
+ <header class="ins-head"><button class="ins-back" data-close="insight"><i data-i="left"></i> 返回地图</button><span id="insightGroup"></span><h1 id="insightTitle" tabindex="-1"></h1><small>演示数据</small></header>
+ <div id="insightBody"></div>
+</dialog>
+<dialog id="unitFile" aria-labelledby="unitTitle"><div class="dialog-header"><h2 id="unitTitle">单元档案</h2><button class="close" data-close="unitFile" aria-label="关闭单元档案"><i data-i="x"></i></button></div><div class="dialog-body" id="unitBody"></div></dialog>
 <dialog id="mediaDialog" aria-labelledby="mediaTitle">
  <header class="media-head"><div><span id="mediaKind"></span><h2 id="mediaTitle"></h2></div><button data-close="mediaDialog" class="media-close" aria-label="关闭并返回资产档案"><i data-i="x"></i></button></header>
  <div id="mediaBody"></div>
@@ -82,6 +88,7 @@ __CITY_ENGINE__
 __MEDIA_VIEWER__
 __DOSSIER__
 __APPLICATION__
+__INSIGHTS__
 </script>
 </body>
 </html>

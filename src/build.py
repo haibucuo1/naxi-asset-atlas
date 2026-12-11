@@ -23,20 +23,23 @@ mapfiles.update(blocks="city-blocks.jpg",dusk="evening.jpg",room="interior.jpg",
 mapfiles.update(canopy="canopy.webp",weathering="roof-weathering.jpg",stone="river-stone.jpg",region="regional-satellite.jpg")
 html=html.replace("__CITY_MAPS__",json.dumps({k:"data:image/"+("webp" if f.endswith(".webp") else "jpeg")+";base64,"+base64.b64encode((src/f).read_bytes()).decode("ascii") for k,f in mapfiles.items()}))
 media=[f"camera-{n}.{ext}" for n in range(1,4) for ext in ("mp4","jpg")]
+media += [f"event-{n}.jpg" for n in range(1,5)]
 media += [f"lounge-{face}.jpg" for face in ("front","right","back","left","up","down","poster")]
 def inline_medium(file):
     mime="video/mp4" if file.endswith(".mp4") else "image/jpeg"
     return "data:"+mime+";base64,"+base64.b64encode((src/file).read_bytes()).decode("ascii")
 html=html.replace("__MEDIA_FILES__",json.dumps({file:inline_medium(file) for file in media}))
 html=html.replace("地图与示例档案均已内置，可离线使用。","环境光照、反射与路面材质来自 Poly Haven，建筑立面材质来自 ambientCG（均为 CC0）。天空使用实拍素材，滨江商务中心的玻璃随视角反射周边三维场景。地图与示例档案均已内置，可离线使用。")
-for token,file in {"__THREE_LICENSE__":"three-license.txt","__THREE__":"three-160.min.js","__CITY_DATA__":"scene-props.json","__DOSSIER__":"dossier.js","__CITY_ENGINE__":"city3d.js","__CITY_STYLE__":"city.css","__MEDIA_VIEWER__":"media.js","__MEDIA_STYLE__":"media.css"}.items():
+insights="\n".join((src/f).read_text("utf-8") for f in ("insights.js","operations.js"))
+html=html.replace("__INSIGHTS__",insights)
+for token,file in {"__INSIGHT_STYLE__":"insights.css","__THREE_LICENSE__":"three-license.txt","__THREE__":"three-160.min.js","__CITY_DATA__":"scene-props.json","__DOSSIER__":"dossier.js","__CITY_ENGINE__":"city3d.js","__CITY_STYLE__":"city.css","__MEDIA_VIEWER__":"media.js","__MEDIA_STYLE__":"media.css"}.items():
     content=(src/file).read_text(encoding="utf-8")
     if token=="__CITY_DATA__":
         data=json.loads(content);data["hills"]=(src/"hills.txt").read_text("ascii")
         content=json.dumps(data,separators=(",",":"))
     html=html.replace(token,content)
 html=html.replace("建筑高度与立面采用示意建模。","地形、水系、卫星影像及建筑轮廓对应纳溪地理位置。建筑高度、外立面、滨江步道、停车位、街道设施及种植布局采用演示建模。树冠源自 Poly Haven 的 Island Tree 01 扫描模型（Rob Tuytel、Rico Cilliers，CC0）；铺装和护岸使用该库的 Bitumen、Aerial Grass Rock 和 Ganges River Pebbles 摄影材质。")
-html=html.replace("地图与示例档案均已内置，可离线使用。","地图与示例档案均已内置，可离线使用。</p><h3>摄像头与全景素材</h3><p>摄像头通道循环播放经过节选、转码的示例录像。原片 people-detection、car-detection、person-bicycle-car-detection 来自 <a href=\"https://github.com/intel-iot-devkit/sample-videos\" target=\"_blank\" rel=\"noopener\">Intel IoT DevKit Sample Videos</a>（<a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY 4.0</a>）。</p><p>室内全景采用 Greg Zaal 拍摄的 <a href=\"https://polyhaven.com/a/lythwood_lounge\" target=\"_blank\" rel=\"noopener\">Lythwood Lounge</a>（Poly Haven，CC0），经色调调整和立方体投影处理。各资产共用样板场景。")
+html=html.replace("地图与示例档案均已内置，可离线使用。","地图与示例档案均已内置，可离线使用。</p><h3>摄像头与全景素材</h3><p>摄像头通道循环播放经过节选、转码的示例录像。安全事件截图截取自相同录像，事件和复核记录为模拟数据。原片 people-detection、car-detection、person-bicycle-car-detection 来自 <a href=\"https://github.com/intel-iot-devkit/sample-videos\" target=\"_blank\" rel=\"noopener\">Intel IoT DevKit Sample Videos</a>（<a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY 4.0</a>）。</p><p>室内全景采用 Greg Zaal 拍摄的 <a href=\"https://polyhaven.com/a/lythwood_lounge\" target=\"_blank\" rel=\"noopener\">Lythwood Lounge</a>（Poly Haven，CC0），经色调调整和立方体投影处理。各资产共用样板场景。")
 dest.write_text(html,encoding="utf-8")
 print(dest,dest.stat().st_size)
 
@@ -52,7 +55,7 @@ runtime='\n'.join('const '+key+'="./assets/'+file+'";' for key,file in images.it
 runtime+='\nconst cityMaps='+json.dumps({k:'./assets/'+f for k,f in mapfiles.items()})+';\n'
 runtime+='const mediaFiles='+json.dumps({f:'./assets/'+f for f in media})+';\n'
 app=(src/'app.js').read_text('utf8').replace("JSON.parse($(id).textContent)","atlasStore[id]")
-runtime+='\n'.join((src/f).read_text('utf8') for f in ('city3d.js','media.js','dossier.js'))+'\n'+app
+runtime+='\n'.join((src/f).read_text('utf8') for f in ('city3d.js','media.js','dossier.js'))+'\n'+app+'\n'+insights
 with zipfile.ZipFile(package,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=8) as z:
     z.writestr('index.html',index)
     z.writestr('assets/atlas.css',css)
